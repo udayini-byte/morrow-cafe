@@ -8,6 +8,6 @@ class OrderCountController extends Controller
 {
     public function show(User $user)
     {
-        return count($user->orders);
+        return $user->orders()->count();
     }
 }
