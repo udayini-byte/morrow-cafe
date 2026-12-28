@@ -39,7 +39,7 @@ class Order extends Model
 
     public function items(): HasMany
     {
-        return $this->hasOne(OrderItem::class);
+        return $this->hasMany(OrderItem::class);
     }
 
     public function paymentReceipts(): HasMany
