@@ -44,6 +44,6 @@ class Order extends Model
 
     public function paymentReceipts(): HasMany
     {
-        return $this->hasMany(PaymentReceipt::class);
+        return $this->hasOne(PaymentReceipt::class);
     }
 }
