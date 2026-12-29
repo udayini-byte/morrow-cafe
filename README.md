@@ -64,3 +64,17 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## MergeGuard pull request checks
+
+The `MergeGuard` GitHub Actions workflow runs on pull requests targeting `main`.
+It posts the findings report on the pull request, adds it to the Actions run
+summary, and uploads JSON and Markdown reports as an artifact. Confirmed errors
+fail the check; potential risks are reported for review without automatically
+blocking the PR.
+
+The workflow uses the tokenizer parser and does not run PHPStan. Its CLI runtime
+snapshot is in `tools/mergeguard/mergeguard/`; refresh that snapshot when the
+MergeGuard analyzer is updated. The workflow runs the trusted analyzer from the
+base branch and reads the PR's Git objects without checking out or running PR
+code. Merge this workflow into `main` before it can run on pull requests.
